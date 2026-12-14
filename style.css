@@ -1,0 +1,304 @@
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0f2a44;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* La boîte en carton */
+#boite-avent {
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 14px 18px;
+  background: #9b1c1c;
+  border: 4px solid #e8c15a;
+  border-radius: 6px;
+  outline: 8px solid #9b1c1c;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+#boite-avent h1 {
+  margin: 0;
+  color: #ffe6a3;
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: clamp(28px, 6vw, 48px);
+  text-shadow: 2px 3px 0 #4d0b0b;
+}
+
+.sous-titre {
+  margin: 2px 0 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.regle {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+/* Le paysage, avec les portes découpées dedans */
+#calendrier {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 2.5%;
+  aspect-ratio: 6 / 5;
+  padding: 3%;
+  background: url("decor.svg") center / cover;
+  border: 3px solid #e8c15a;
+}
+
+/* Une porte = l'intérieur (.dedans) + le battant (.porte) par-dessus */
+.case {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  perspective: 500px;
+}
+
+.dedans, .porte {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.dedans {
+  visibility: hidden;
+  font-size: clamp(22px, 5vw, 42px);
+  background: radial-gradient(circle, #fff6c9, #f0a830);
+  box-shadow: inset 0 0 10px #7a4a00;
+}
+
+.porte {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(18px, 4vw, 30px);
+  font-weight: bold;
+  text-shadow: 1px 2px 3px #000;
+  background: rgba(155, 28, 28, 0.55);
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  transform-origin: left center;
+  transition: transform 0.7s;
+}
+
+.case:nth-child(3n) .porte { background: rgba(20, 100, 60, 0.6); }
+.case:nth-child(3n + 1) .porte { background: rgba(25, 45, 110, 0.6); }
+
+.case:not(.bloquee):not(.ouverte):hover .porte {
+  transform: rotateY(-25deg);
+}
+
+/* La porte s'ouvre */
+.case.ouverte .dedans {
+  visibility: visible;
+}
+
+.case.ouverte .porte {
+  transform: rotateY(-112deg);
+  pointer-events: none; /* le battant ouvert ne bloque pas la porte voisine */
+  border-style: solid;
+}
+
+/* La porte du jour brille */
+.case.aujourdhui:not(.ouverte) .porte {
+  border: 3px solid #ffe14d;
+  box-shadow: 0 0 14px 4px #ffe14d;
+}
+
+/* Les jours futurs */
+.case.bloquee .porte {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#message {
+  font-size: 22px;
+  min-height: 30px;
+}
+
+/* ----- Fenêtre des mini-jeux ----- */
+.cache {
+  display: none !important;
+}
+
+#fenetre {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#boite {
+  background: #173d61;
+  border: 3px solid #f1c40f;
+  border-radius: 12px;
+  padding: 20px;
+  width: 90%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#boite button, #boite input {
+  font-size: 18px;
+  padding: 10px 14px;
+  margin: 4px;
+  border: none;
+  border-radius: 8px;
+}
+
+#boite button {
+  cursor: pointer;
+}
+
+#info {
+  font-weight: bold;
+  min-height: 22px;
+}
+
+/* Memory */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+#boite .carte {
+  height: 60px;
+  font-size: 28px;
+  padding: 0;
+}
+
+/* Simon : les 4 couleurs */
+.simon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#boite .couleur {
+  height: 100px;
+  opacity: 0.35;
+}
+
+#boite .couleur.allumee {
+  opacity: 1;
+}
+
+/* Attrape le cadeau */
+.terrain {
+  position: relative;
+  height: 260px;
+  background: #0f2a44;
+  border-radius: 8px;
+}
+
+#boite .cible {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.mot {
+  font-size: 32px;
+  letter-spacing: 6px;
+  font-weight: bold;
+}
+
+canvas {
+  width: 100%;
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.geant {
+  font-size: 80px;
+  margin: 10px;
+}
+
+/* ----- Les onglets ----- */
+.onglet {
+  font-size: 18px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.onglet.actif {
+  background: #f1c40f;
+  font-weight: bold;
+}
+
+/* ----- L'atelier du sapin ----- */
+#atelier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+#sapin {
+  width: 100%;
+  max-width: 500px;
+  cursor: crosshair;
+}
+
+#reglages {
+  width: 300px;
+  text-align: left;
+}
+
+#reglages label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
+}
+
+#reglages button {
+  font-size: 15px;
+  padding: 7px 10px;
+  margin: 3px;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#palette button.actif {
+  border-color: #f1c40f;
+}
+
+/* Le sapin reste visible quand on fait défiler les réglages */
+@media (min-width: 860px) {
+  #sapin {
+    position: sticky;
+    top: 10px;
+  }
+}
+
+/* ----- La course ----- */
+#course {
+  max-width: 420px;
+  max-height: 75vh;
+  width: auto;
+}
+
+#jouerCourse {
+  font-size: 18px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

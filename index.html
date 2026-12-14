@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon calendrier de l'Avent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Les deux onglets -->
+  <nav>
+    <button class="onglet actif" data-page="page-calendrier">📅 Calendrier</button>
+    <button class="onglet" data-page="page-sapin">🎄 Mon sapin</button>
+    <button class="onglet" data-page="page-course">🏃 La course</button>
+  </nav>
+
+  <section id="page-calendrier">
+    <!-- La boîte en carton du calendrier -->
+    <div id="boite-avent">
+      <h1>Calendrier de l'Avent</h1>
+      <p class="sous-titre">Joyeux Noël 2026</p>
+
+      <!-- Les 24 portes sont créées par script.js -->
+      <div id="calendrier"></div>
+
+      <p class="regle">Gagne le mini-jeu pour ouvrir la porte.</p>
+    </div>
+    <p id="message"></p>
+  </section>
+
+  <section id="page-sapin" class="cache">
+    <h1>🎄 Mon sapin de Noël</h1>
+    <div id="atelier">
+      <canvas id="sapin" width="500" height="600"></canvas>
+
+      <div id="reglages">
+        <label>Guirlande
+          <select id="guirlande">
+            <option value="chaude">✨ Lumières dorées</option>
+            <option value="couleurs">🌈 Multicolore</option>
+            <option value="argent">❄️ Argent et bleu</option>
+            <option value="rien">Aucune</option>
+          </select>
+        </label>
+        <label>Sommet
+          <select id="sommet">
+            <option>⭐</option><option>👼</option><option>👑</option><option value="">Rien</option>
+          </select>
+        </label>
+        <label>Neige <input type="checkbox" id="neige"></label>
+        <label>Ton message <input type="text" id="texte" maxlength="30"></label>
+
+        <h3>Les décorations</h3>
+        <p>Clic : poser. Glisser : déplacer. Clic droit : enlever.</p>
+        <div id="palette"></div>
+
+        <button id="hasardDeco">🎲 Décorer au hasard</button>
+        <button id="vider">🗑️ Tout enlever</button>
+        <button id="image">💾 Enregistrer l'image</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-course" class="cache">
+    <h1>🏃 La course du lutin</h1>
+    <p>← → changer de voie · ↑ ou Espace : sauter · ↓ : glisser · P : pause · M : son</p>
+    <p>🎁 saute · barre rouge : glisse · ⛄ et traîneau : change de voie</p>
+    <p>Bonus : 🛡️ bouclier · 🧲 aimant à sucettes · ⭐ points doublés</p>
+    <canvas id="course" width="420" height="560"></canvas>
+    <p><button id="jouerCourse">▶️ Jouer</button></p>
+  </section>
+
+  <!-- La fenêtre du mini-jeu (cachée au début) -->
+  <div id="fenetre" class="cache">
+    <div id="boite">
+      <h2 id="titre"></h2>
+      <p id="consigne"></p>
+      <div id="zone"></div>
+      <p id="info"></p>
+      <button id="rejouer" class="cache">Rejouer</button>
+      <button id="fermer">Fermer</button>
+    </div>
+  </div>
+
+  <!-- jeux.js doit être chargé avant script.js -->
+  <script src="jeux.js"></script>
+  <script src="script.js"></script>
+  <script src="photo.js"></script>
+  <script src="sapin.js"></script>
+  <script src="course.js"></script>
+</body>
+</html>
